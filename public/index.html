@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Passkey Auth API — live demo</title>
+  <meta name="description" content="Passwordless sign-in with WebAuthn passkeys, rotating JWT sessions and rate limiting.">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/vendor/simplewebauthn-browser.min.js" defer></script>
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>Passkey Auth API</h1>
+      <p class="lede">Passwordless sign-in with WebAuthn/FIDO2 passkeys. No passwords are created, sent or stored — your device keeps a private key and the server only ever sees signatures.</p>
+      <p class="links"><a href="/docs.html">API reference</a> · <a href="/api/openapi.json">openapi.json</a> · <a href="/api/.well-known/jwks.json">JWKS</a> · <a href="/api/health">health</a></p>
+      <p class="note">Demo storage is in memory: accounts are cleared when the server restarts. Use any made-up username.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p id="unsupported" class="alert" hidden>This browser does not support passkeys. Try a recent Chrome, Safari, Edge or Firefox.</p>
+
+    <section id="signed-out" class="grid">
+      <form id="register-form" class="card">
+        <h2>Create an account</h2>
+        <p>Your device (Touch ID, Windows Hello, a phone or a security key) creates a new passkey.</p>
+        <label for="reg-username">Username</label>
+        <input id="reg-username" name="username" autocomplete="username webauthn" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_.\-]+" placeholder="e.g. ada_l">
+        <button type="submit">Create passkey</button>
+      </form>
+
+      <form id="login-form" class="card">
+        <h2>Sign in</h2>
+        <p>Leave the username empty to pick from the passkeys saved on this device.</p>
+        <label for="login-username">Username (optional)</label>
+        <input id="login-username" name="username" autocomplete="username webauthn" maxlength="32" placeholder="optional">
+        <button type="submit">Sign in with a passkey</button>
+      </form>
+    </section>
+
+    <section id="signed-in" hidden>
+      <div class="card">
+        <div class="row">
+          <h2>Signed in as <span id="who"></span></h2>
+          <button id="logout" class="ghost" type="button">Sign out</button>
+        </div>
+        <p class="muted">Access token expires in <span id="ttl"></span>. It is kept in memory only; the refresh token sits in an httpOnly cookie that scripts cannot read.</p>
+        <div class="row actions">
+          <button id="refresh" type="button" class="ghost">Rotate refresh token</button>
+          <button id="add-passkey" type="button" class="ghost">Add another passkey</button>
+        </div>
+        <h3>Your passkeys</h3>
+        <ul id="passkeys" class="passkeys"></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Request log</h2>
+      <p class="muted">Every call this page makes to the API.</p>
+      <ol id="log" class="log" reversed></ol>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Source and tests on <a href="https://github.com/Shreyashsalv2/passkey-auth-api">GitHub</a>. MIT licensed.</p>
+  </footer>
+</body>
+</html>
