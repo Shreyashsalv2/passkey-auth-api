@@ -14,7 +14,7 @@
   "author": "Shreyash Singh Salv",
   "license": "MIT",
   "dependencies": {
-    "@simplewebauthn/server": "^13.3.3",
+    "@simplewebauthn/server": "^14.2.0",
     "cookie-parser": "^1.4.7",
     "express": "^4.22.3",
     "express-rate-limit": "^8.7.6",
